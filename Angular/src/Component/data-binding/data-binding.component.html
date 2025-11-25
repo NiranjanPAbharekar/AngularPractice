@@ -1,0 +1,24 @@
+<p>One way Data Binding </p>
+<div>
+    UserName: {{UserName}} <br>
+    UserAge: {{UserAge}} <br>   
+    UserStatus: {{UserStatus?"married":"single"}} <br>
+    UserPhoneNumber: {{UserPhoneNumber}} <br>
+</div>
+<hr>
+
+<p>Two way Data Binding</p>
+<div>
+    name: {{name}} <br>
+    age: {{age}} <br>   
+    status: {{status}} <br>
+    phoneNumber: {{phoneNumber}} <br>
+</div>
+<div>
+    <label>name</label><input type="text" [(ngModel)]="name">
+    <label>Age</label><input type="number" [(ngModel)]="age">
+    <label>Married Satus</label><input type="text" [(ngModel)]="status">
+    <label>mobileNo</label><input type="number" [(ngModel)]="phoneNumber">
+   
+</div>
+
