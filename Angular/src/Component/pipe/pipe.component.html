@@ -1,1 +1,100 @@
-<p>pipe works!</p>
+<div class="container-fluid">
+    <div class="row">
+
+    <div class="row">
+
+      <div class="col-md-6 mb-3">
+        <label for="Name" class="form-label">Name</label>
+        <input type="text" class="form-control" [(ngModel)]="name" id="Name">
+      </div>
+        <div class="col-md-6 mb-3">
+            <div>
+                <label for="Satus" class="form-label">Select Country</label>
+            </div>
+            <select class="form-select" [(ngModel)]="Country">
+  <option [ngValue]="null" disabled>Select Country</option>
+
+  @for (country of countries; track country.id) {
+    <option [ngValue]="country.id">{{ country.name }}</option>
+  }
+</select>
+
+
+      </div>
+       <div class="col-md-6 mb-3">
+        <label for="mob" class="form-label">Mobile Number</label>
+        <input type="number" [(ngModel)]="phoneNumber" class="form-control" id="mob">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="age" class="form-label">Age</label>
+        <input type="number" [(ngModel)]="age"  class="form-control" id="age">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="Salery" class="form-label">Salary</label>
+        <input type="number" class="form-control" [(ngModel)]="Salary"  id="Salery">
+      </div>
+
+      <div class="col-md-6 mb-3">
+        <label for="Satus" class="form-label">Marriage Status</label>
+        <select class="form-select" aria-label="Default select example" [(ngModel)]="status">
+                  <option value="" disabled selected>Marriage Status</option> 
+           
+    <option value="married" >married</option>
+    <option value="single">single</option>
+  
+                
+
+              </select>
+ 
+      </div>
+       
+    
+      <!-- <div class="col-md-6 mb-3">
+        <label for="Address" class="form-label">Address </label>
+        <textarea  class="form-control"  placeholder="Please Enter Address" id="Address" style="resize: none;"></textarea>    
+      </div> -->
+      
+
+    </div>
+
+    <div class="row mb-3">
+        <div class="d-flex justify-content-center">
+            <button type="submit" class="btn btn-primary mt-2" (click)="submitForm()">Submit</button>
+        </div>
+    </div>
+
+    </div>
+ <div class="row">
+  @for (item of records; track item) {
+    <div class="col-3 mb-3">
+      <mat-card class="example-card" appearance="outlined">
+
+        <mat-card-header>
+          <mat-card-title>Personal Info</mat-card-title>
+        </mat-card-header>
+
+        <hr>
+
+        <mat-card-content>
+          <p>
+            Name : {{item.name}} <br>
+            Age : {{item.age}} <br>
+            Status : {{item.status}} <br>
+            Mobile : {{item.country | countryCode}} - {{item.phoneNumber}} <br>
+        
+            Salary : {{item.salary}} <br>
+          </p>
+        </mat-card-content>
+
+      </mat-card>
+    </div>
+  }
+</div>
+
+</div>
+
+
+
+

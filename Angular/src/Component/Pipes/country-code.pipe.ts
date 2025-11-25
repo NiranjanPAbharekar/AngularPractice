@@ -5,8 +5,19 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class CountryCodePipe implements PipeTransform {
 
-  transform(value: unknown, ...args: unknown[]): unknown {
-    return null;
+  transform(countryId: number ): string {
+    
+    switch(Number(countryId)){
+      case 1:
+        return '+91';
+      case 2:
+        return '+1';
+      case 3:
+        return '+44';
+      default:
+        return  '+9';
+    }
+    
   }
 
 }
